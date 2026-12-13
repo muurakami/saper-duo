@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Сапёр на двоих</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@500;700&family=Sora:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="title">
+          <svg class="mark" viewBox="0 0 72 44" aria-hidden="true">
+            <circle cx="36" cy="22" r="14" fill="#1a1714" stroke="#b8ff3c" stroke-width="1.8" />
+            <circle cx="31" cy="18" r="2.1" fill="#b8ff3c" />
+            <circle cx="41" cy="18" r="2.1" fill="#b8ff3c" />
+            <path d="M30 26c3 3 9 3 12 0" fill="none" stroke="#b8ff3c" stroke-width="1.5" stroke-linecap="round" />
+            <line x1="36" y1="6" x2="36" y2="2" stroke="#b8ff3c" stroke-width="1.8" />
+            <line x1="50" y1="22" x2="54" y2="22" stroke="#b8ff3c" stroke-width="1.8" />
+            <line x1="22" y1="22" x2="18" y2="22" stroke="#b8ff3c" stroke-width="1.8" />
+          </svg>
+          <div>
+            <p class="eyebrow">двое за одним полем</p>
+            <h1>Сапёр</h1>
+          </div>
+        </div>
+        <div id="scores" class="scores"></div>
+      </header>
+      <p id="status" class="status">Создай стол или введи код.</p>
+      <div class="table-meta">
+        <p id="table-code" class="table-code" hidden></p>
+        <p id="mines-left" class="mines-left" hidden></p>
+        <button id="leave" type="button" hidden>Выйти</button>
+      </div>
+      <p id="notice" class="notice"></p>
+      <p id="error" class="error" hidden></p>
+
+      <div class="stage">
+      <form id="home" class="panel">
+        <label>
+          Имя
+          <input id="name" maxlength="16" autocomplete="nickname" placeholder="Как вас записать" />
+        </label>
+        <p class="field-label">Поле</p>
+        <div class="presets" id="presets">
+          <button type="button" class="preset" data-preset="mini">
+            <b>Мини</b>
+            <span>8×8 · 8 мин</span>
+          </button>
+          <button type="button" class="preset is-on" data-preset="easy">
+            <b>Лёгкое</b>
+            <span>9×9 · 10 мин</span>
+          </button>
+          <button type="button" class="preset" data-preset="mid">
+            <b>Среднее</b>
+            <span>12×12 · 22 мины</span>
+          </button>
+          <button type="button" class="preset" data-preset="big">
+            <b>Большое</b>
+            <span>16×16 · 40 мин</span>
+          </button>
+        </div>
+        <div class="actions">
+          <button id="create" type="submit">Создать стол</button>
+          <div class="bot-row">
+            <button id="bot" type="button">С ботом</button>
+            <label class="bot-level">
+              Бот
+              <select id="difficulty">
+                <option value="easy">Лёгкий</option>
+                <option value="normal" selected>Обычный</option>
+                <option value="hard">Сложный</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <p class="or">или войди по коду</p>
+        <div class="join-row">
+          <label>
+            Код
+            <input id="code" maxlength="4" autocapitalize="characters" autocomplete="off" placeholder="4 буквы" />
+          </label>
+          <button id="enter" type="button">Войти</button>
+        </div>
+      </form>
+
+      <aside id="phone" class="phone">
+        <img id="qr" src="/qr.svg" width="168" height="168" alt="QR-код: открыть игру на телефоне" />
+        <div>
+          <p id="qr-caption">Наведи камеру телефона. Оба устройства должны быть в одной Wi-Fi.</p>
+          <p id="qr-url" class="qr-url"></p>
+        </div>
+      </aside>
+      </div>
+
+      <section id="battle" hidden>
+        <h2 id="field-title">Минное поле</h2>
+        <div id="board-host"></div>
+        <div class="battle-actions">
+          <button id="rematch" type="button" hidden>Реванш</button>
+        </div>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
